@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad y Salud En El Trabajo</title>
+    <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="style/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="main-area">
+            <div class="logo">
+                <h1 class="h1">¿QUIÉN QUIERE SER SEGURO?</h1>
+                <div class="subtitle">Seguridad y Salud en el Trabajo</div>
+            </div>
+
+            <div id="game-area">
+                <div class="question-area">
+                    <div class="question-number" id="question-number">Pregunta 1 de 15</div>
+                    <div class="current-prize" id="current-prize">$100</div>
+                    <div class="question" id="question-text"></div>
+                    <div class="answers" id="answers"></div>
+                </div>
+
+                <div class="lifelines">
+                    <button class="btn btn-primary" id="fifty-fifty" onclick="fiftyFifty()">50:50</button>
+                    <button class="btn btn-primary" id="phone-friend" onclick="phoneAFriend()">📞 Llamar</button>
+                    <button class="btn btn-primary" id="ask-audience" onclick="askAudience()">👥 Público</button>
+                </div>
+
+                <div id="lifeline-result" class="lifeline-result hidden"></div>
+
+                <div class="controls">
+                    <button class="btn" id="final-answer" onclick="finalAnswer()" disabled>Respuesta Final</button>
+                    <button class="btn" id="walk-away" onclick="walkAway()">Retirarse</button>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="game-over hidden">
+                <h2 id="game-over-title"></h2>
+                <div class="final-score" id="final-score"></div>
+                <p id="game-over-message"></p>
+                <div class="controls">
+                    <button class="btn" onclick="restartGame()">Jugar de Nuevo</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="money-ladder">
+            <h3>💰 Escalera de Premios</h3>
+            <div id="prize-ladder"></div>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 50px;">
+        <h1>Documentación del Proyecto: "JUEGO SST"</h1>
+        <hr>
+
+        <h2>1. Introducción</h2>
+        <p>¡Hola a todos! Me emociona muchísimo compartir con ustedes el fruto de un esfuerzo increíble: nuestro proyecto final del bootcamp. La verdad es que este trabajo va más allá de un simple ejercicio de programación; es una herramienta que, con suerte, marcará una diferencia real en la vida de las personas. Se llama "JUEGO SST" y su propósito es claro y, a mi parecer, muy necesario: diseñar un juego didáctico que se convierta en una herramienta super útil para la Seguridad y Salud en el Trabajo (SST).</p>
+        <p>Nuestro proyecto busca educar y capacitar a los empleados de una manera completamente diferente, una forma que sea dinámica, atractiva y, sobre todo, que invite a la gente a participar de verdad. ¿Se imaginan dejar de lado los manuales pesados y las presentaciones interminables? Pues ese es justo el espíritu de este juego. Aquí, la gente interactúa, se divierte y, casi sin darse cuenta, aprende.</p>
+        <p>Y es que el aprendizaje a través del juego, lo que llamamos gamificación, tiene una magia especial: hace que los conceptos difíciles se queden grabados en la memoria de una forma mucho más sencilla. Además, los jugadores no son simples espectadores; son protagonistas que toman decisiones y asumen retos, lo que fomenta su participación activa.</p>
+        <p>El juego también nos permite evaluar el conocimiento de los empleados de una manera relajada, sin el estrés de un examen tradicional. Esto nos da una retroalimentación valiosísima para entender qué conceptos ya están claros y en qué áreas necesitamos reforzar la capacitación. Para que se hagan una idea, después de cada decisión, el juego no solo te dice si acertaste o no, sino que te explica el porqué, ayudando a consolidar el aprendizaje. Es como tener un mentor de seguridad personal en tu bolsillo.</p>
+        <p>En pocas palabras, nuestro gran objetivo es innovar la capacitación en SST, transformándola en una experiencia memorable y efectiva que tenga un impacto positivo en la cultura de seguridad de las empresas. Esperamos que esto se refleje directamente en el bienestar de los empleados y en un entorno laboral mucho más seguro para todos. ¡Gracias por acompañarnos en este viaje!</p>
+        
+        <h2>2. Contextualización del Problema: Gamificación para la Formación en SST</h2>
+        <p>La verdad es que, en el fondo, la Seguridad y Salud en el Trabajo (SST) es un tema crucial para el bienestar de todos en cualquier empresa. Es como el pilar invisible que sostiene a los equipos, asegurando que todos puedan ir a casa sanos y salvos al final del día. Sin embargo, seamos honestos: ¿cuántos de nosotros hemos pasado por capacitaciones de seguridad que se sienten un poco... aburridas?</p>
+        <p>El problema es que los métodos tradicionales, como las largas presentaciones en PowerPoint, las lecturas de manuales llenos de tecnicismos o las conferencias interminables, a menudo fallan en algo fundamental: no logran conectar con la gente de verdad. Es como si el conocimiento se quedara flotando en el aire, sin anclarse en la memoria. Y, por triste que suene, esto puede llevar a una baja retención del conocimiento y, lo que es peor, a que las normas de seguridad no se apliquen correctamente en el día a día.</p>
+        <p>Y es que las metodologías pasivas no generan un compromiso real. Los empleados se vuelven simples espectadores, memorizando reglas de forma superficial para pasar la capacitación, pero sin entender de verdad su importancia en el terreno. Este enfoque, a la larga, no solo es ineficiente, sino que también aumenta el riesgo de incidentes y accidentes en el trabajo. Por eso, este proyecto nace de la necesidad de cerrar esa brecha, de pasar de un aprendizaje pasivo a uno que sea activo, emocionante y que realmente deje una huella.</p>
+        <p>Nuestro proyecto "JUEGO SST" se ha propuesto ser esa chispa de cambio. Imaginen un juego interactivo donde, en lugar de escuchar, se participa activamente. Cada partida, cada desafío, es una oportunidad para aprender a tomar la decisión correcta en una situación de riesgo. Es una forma de convertir lo que podría ser una tarea monótona en una aventura de aprendizaje.</p>
+        <p>Nuestro juego funciona con una mecánica muy clara: hacemos una pregunta, y tú, como participante, tienes varias opciones para responder. Lo interesante es que no se trata solo de acertar, sino de analizar por qué una respuesta es la mejor y por qué las otras no lo son. A medida que aciertas, vas sumando puntos en una pirámide, lo que te da una idea de qué tan sólidos son tus conocimientos. Al final, tu puntaje te dirá si eres un experto en seguridad o si hay áreas en las que todavía tienes oportunidades de mejora.</p>
+        <p>Además, para que la experiencia sea aún más inmersiva, usamos elementos visuales atractivos, con fondos coloridos y llamativos. Pero lo más importante es la retroalimentación instantánea. Después de cada decisión, el juego te explica por qué tu elección fue correcta o incorrecta. Es como si el líder del área de seguridad estuviera a tu lado, dándote un consejo valioso en el momento justo para reforzar tu aprendizaje.</p>
+        <p>Lo mejor de todo es que este juego no se queda en lo básico. Gracias a la inteligencia artificial, podemos llevarlo a otro nivel. La IA no solo nos permite personalizar el juego según las necesidades específicas de un área o un proceso, sino que también lo convierte en una herramienta mucho más poderosa. En lugar de tener escenarios predefinidos, la IA le da inteligencia al sistema, adaptándose al rendimiento de cada jugador en tiempo real. Si alguien tiene dificultades con un concepto, la IA puede ofrecerle desafíos y retroalimentación personalizada para ayudarle a dominarlo. Es como tener un entrenador de seguridad que se ajusta a tu ritmo de aprendizaje.</p>
+        <p>En resumen, este proyecto es una relación simbiótica: el juego nos da el marco perfecto para explorar y aprender sobre la SST de una forma lúdica y práctica, mientras que la IA lo potencia, volviéndolo más inteligente, adaptable y, en definitiva, mucho más efectivo como herramienta educativa. Es un modelo que podemos moldear a la medida de cualquier necesidad, creando una cultura de seguridad mucho más sólida y humana.</p>
+        
+        <h2>3. Sectores para Abordar</h2>
+        <p>¡Qué buena pregunta! Pensar en los sectores es como elegir dónde plantar una semilla para que crezca fuerte y sana. No se trata solo de encontrar un lugar, sino de elegir uno donde el proyecto realmente pueda florecer y marcar una diferencia tangible. Para nuestro "JUEGO SST", hay dos sectores que, la verdad, me parecen estratégicos y con un potencial enorme.</p>
+        <h3>Sector Transporte:</h3>
+        <ul>
+            <li><strong>Descripción del sector:</strong> Este es un mundo que se mueve sin parar. Hablamos de conductores de camiones, personal de logística, operadores de maquinaria pesada... la lista es larga. Es un sector que, por su naturaleza, está lleno de desafíos y riesgos inherentes, ya sea en la carretera, en un almacén o en un puerto. La operación de maquinaria pesada, el cumplimiento de regulaciones de tráfico y, algo tan humano y crítico como la fatiga, son riesgos con los que conviven a diario.</li>
+            <li><strong>Importancia del sector:</strong> El transporte es, en esencia, la columna vertebral de nuestra economía. Sin él, el comercio se detiene. Por eso, cualquier mejora en la seguridad de este sector no solo protege a los trabajadores que se ganan la vida en la carretera o en la bodega, sino que también garantiza que los bienes y servicios sigan fluyendo. Un juego que simule situaciones de emergencia o que refuerce los protocolos de mantenimiento puede ser un salvavidas, ayudando a prevenir accidentes y a mantener el motor de la economía en marcha.</li>
+        </ul>
+        <h3>Sector Manufactura:</h3>
+        <ul>
+            <li><strong>Descripción del sector:</strong> Este es el sector donde las cosas se crean, se construyen y se transforman. Aquí, la labor manual y la interacción con máquinas son la norma. Piensen en fábricas de cualquier tipo: desde las que ensamblan coches hasta las que procesan alimentos. Este entorno de trabajo implica la manipulación de equipos a veces peligrosos, procesos químicos complejos y, además, el desafío constante de la ergonomía.</li>
+            <li><strong>Importancia del sector:</strong> El sector de la manufactura no solo genera empleo, sino que también es un motor de innovación. Las empresas que fabrican productos son las que impulsan el desarrollo tecnológico y la competitividad. Implementar una herramienta como nuestro juego didáctico en este sector es una forma de proteger a la gente que está en la primera línea de producción. Al reforzar de manera interactiva la adherencia a los protocolos de seguridad, podemos reducir significativamente los accidentes, crear un entorno de trabajo más seguro y, en última instancia, aumentar la productividad y la confianza de los empleados.</li>
+        </ul>
+        <h4>Un ejemplo tangible: Saneamiento en la Planta de Coca-Cola en Medellín</h4>
+        <p>Para que se hagan una idea de cómo podría funcionar nuestro proyecto en la vida real, imaginemos la planta de Coca-Cola en Medellín. En un lugar como este, el saneamiento no es solo una norma, es la base de todo. Un error en un protocolo de limpieza podría afectar la calidad de los productos y, en última instancia, la salud de los consumidores. Es un tema crítico que debe ser impecable.</p>
+        <p>Nuestro juego podría simular escenarios de saneamiento. Por ejemplo, podríamos plantear desafíos sobre los procedimientos correctos para limpiar una línea de embotellado, la manipulación segura de químicos de limpieza o la correcta disposición de residuos. Un jugador podría enfrentarse a un "derrame simulado" y tener que elegir la serie de pasos correctos para contenerlo y sanear el área, todo ello de una manera divertida y sin riesgos.</p>
+        <p>Así, nuestro juego no solo enseña las reglas de saneamiento, sino que también permite a los trabajadores practicar y consolidar esos conocimientos de una forma que se queda en la memoria. De esta manera, garantizamos la seguridad en el trabajo y, al mismo tiempo, la calidad y la inocuidad de los productos que llegan a nuestras mesas. Es un ejemplo perfecto de cómo nuestro proyecto puede tener un impacto directo y positivo en una operación industrial real.</p>
+        <p>En ambos casos, nuestro juego didáctico no solo es una herramienta de formación, sino una inversión en el activo más valioso de cualquier organización: su gente.</p>
+        
+        <h2>4. Identificación de las Fuentes de Datos</h2>
+        <p>¡Excelente punto! Es super importante saber de dónde viene la información que da vida a nuestro juego. Piénsenlo como el guion de una película: sin un buen guion, la historia no tiene sentido. En nuestro caso, el guion son los datos que alimentan las preguntas y respuestas.</p>
+        <p>Como el proyecto, hasta ahora, se ha centrado en el frontend con HTML, CSS y JavaScript, la forma más directa y práctica de manejar nuestra información es la siguiente:</p>
+        <h3>Fuente de datos: El propio código JavaScript</h3>
+        <ul>
+            <li><strong>Tipo de datos:</strong> Estructurados.</li>
+            <li><strong>Formato:</strong> Objetos y arreglos de JavaScript (JSON-like).</li>
+            <li><strong>Descripción del contenido:</strong> Aquí es donde vive la "magia" del juego. Los datos estarían organizados en un formato muy claro y legible. Podríamos tener un arreglo, por ejemplo, que se llame `preguntasSST`. Dentro de este arreglo, cada elemento sería un "objeto" que representaría una pregunta completa. Este objeto contendría varios campos, como el texto de la pregunta, las diferentes opciones de respuesta, cuál de esas opciones es la correcta y, lo más importante, el mensaje de retroalimentación instantánea que le damos al jugador, explicando el porqué de la respuesta. La verdad es que esta estructura es ideal para que el juego pueda acceder y procesar la información de forma rápida y eficiente. Es como tener un baúl de tesoros bien organizado, listo para ser usado.</li>
+        </ul>
+        
+        <h2>5. Problema por Resolver – Preguntas de Negocio</h2>
+        <p>¡Aquí viene una de las partes más importantes! Es el corazón de nuestro proyecto, la razón por la que nos pusimos manos a la obra. Se trata de plantear el problema de una forma que sea tan clara, que cualquiera lo entienda. Y, por supuesto, de formular las preguntas que nos guiarán para saber si de verdad estamos resolviendo algo.</p>
+        <p>Nuestro gran problema, ese "monstruo" que queremos vencer, es este: <strong>¿Cómo podemos transformar la capacitación en Seguridad y Salud en el Trabajo, que a menudo se percibe como algo aburrido y olvidable, en una experiencia que no solo sea atractiva, sino que realmente se quede grabada en la mente y el comportamiento de los empleados?</strong></p>
+        <p>Con esto en mente, las preguntas que guiarán nuestro camino y que nos ayudarán a entender si el juego está funcionando de verdad son estas:</p>
+        <ul>
+            <li><strong>¿Nuestro juego logra que los conceptos de SST se recuerden por más tiempo?</strong> O, dicho de otra forma, ¿podemos medir si la gente que juega retiene mejor la información que la que no lo hace?</li>
+            <li><strong>¿Es esta experiencia de aprendizaje más motivadora para los empleados?</strong> Nos encantaría saber si, gracias al juego, las personas se sienten más emocionadas de aprender sobre seguridad que con los métodos tradicionales.</li>
+            <li><strong>¿El juego puede ayudarnos a identificar exactamente qué temas de SST son los más difíciles de entender?</strong> Si vemos que un grupo de preguntas tiene un alto índice de respuestas incorrectas, podríamos usar esa información para mejorar la capacitación en el futuro. Es como si el juego nos dijera: "¡Ojo, aquí hay que reforzar el mensaje!".</li>
+        </ul>
+        
+        <h2>6. Desafíos y Estrategias para Superarlos</h2>
+        <p>¡Esta es la parte donde nos arremangamos la camisa! Toda aventura de programación tiene sus obstáculos, y ser honestos sobre ellos es el primer paso para superarlos. Aquí te presento algunos de los desafíos más probables que podríamos enfrentar y cómo podríamos abordarlos de frente.</p>
+        <ul>
+            <li><strong>Desafío:</strong> Falta de datos iniciales o reales para las preguntas.</li>
+            <li><strong>Estrategia para abordarlo:</strong> Como nuestro proyecto es un prototipo, no vamos a esperar a tener una base de datos gigante. En lugar de eso, vamos a empezar con datos simulados y escenarios que estén basados en situaciones reales de seguridad y salud en el trabajo. Podríamos sentarnos con un experto en SST o, como mencionamos, con el personal de una planta como la de Coca-Cola en Medellín para que nos ayuden a crear preguntas y respuestas que sean auténticas y relevantes.</li>
+            <li><strong>Desafío:</strong> Crear una experiencia de juego que sea realmente atractiva y pedagógicamente efectiva.</li>
+            <li><strong>Estrategia para abordarlo:</strong> No queremos que sea un juego aburrido. Por eso, una estrategia clave será realizar pruebas de usabilidad tempranas con algunos usuarios finales. Pediremos su opinión sobre el diseño visual, la fluidez del juego y la claridad de las preguntas. Además, buscaremos la retroalimentación del área de SST para asegurarnos de que la mecánica del juego no solo sea divertida, sino que también sea sólida desde el punto de vista educativo.</li>
+            <li><strong>Desafío:</strong> Mantener una colaboración fluida entre el equipo de desarrollo (nosotros) y los expertos en SST.</li>
+            <li><strong>Estrategia para abordarlo:</strong> La comunicación es clave. Propondremos reuniones periódicas y mantendremos un canal abierto para resolver dudas sobre los procedimientos o normativas. Queremos que el contenido del juego sea preciso y relevante, y la única forma de garantizarlo es trabajando codo a codo con quienes más saben de seguridad en el trabajo.</li>
+        </ul>
+        
+        <h2>7. Aporte de la Analítica de Datos al Problema a Desarrollar</h2>
+        <p>¡Aquí es donde nuestro proyecto se pone realmente interesante y poderoso! La analítica de datos es como una brújula que nos ayuda a navegar y a entender si estamos en el camino correcto. No se trata solo de tener un juego divertido, sino de usar la información que el juego nos da para mejorar de verdad.</p>
+        <p>Piensen en esto: cada vez que alguien responde una pregunta en nuestro juego, nos está regalando un dato valioso. Con la analítica, podemos tomar todos esos pequeños pedazos de información y juntarlos para ver una imagen mucho más grande y clara. Por ejemplo:</p>
+        <ul>
+            <li><strong>Descubriendo patrones ocultos:</strong> Podríamos analizar las respuestas de los jugadores para identificar las preguntas donde más gente falla. Esto nos diría, sin lugar a dudas, cuáles son los temas de seguridad más difíciles de entender o que necesitan un refuerzo extra. Es como si la analítica nos señalara con el dedo y nos dijera: "¡Atención! Este es el punto débil en la capacitación".</li>
+            <li><strong>Personalizando el aprendizaje:</strong> Con los datos, podríamos segmentar a los jugadores. Tal vez veamos que los empleados de un área específica (como la de saneamiento en la planta de Coca-Cola) tienen más dificultades con ciertos temas que los de otra área. Con esa información, podríamos personalizar futuras capacitaciones o incluso adaptar el juego para que se enfoque en los temas más relevantes para cada grupo.</li>
+            <li><strong>Tomando decisiones basadas en evidencia:</strong> Gracias a la visualización de datos, podríamos crear gráficos y reportes sencillos que muestren las tendencias de aprendizaje. Esto le daría a la gerencia y al área de SST una herramienta muy poderosa para tomar decisiones. Ya no se trataría de suposiciones, sino de acciones correctivas o preventivas basadas en evidencia real.</li>
+        </ul>
+        <p>En resumen, la analítica de datos es lo que transforma nuestro "JUEGO SST" de una simple herramienta de capacitación a un sistema inteligente de mejora continua. Es la prueba de que, con un poco de creatividad y tecnología, podemos hacer que la seguridad en el trabajo no solo sea una obligación, sino una oportunidad constante para aprender y crecer.</p>
+
+        <h2>8. Metodología Propuesta</h2>
+        <p>¡Esta es la estructura que nos guiará a lo largo del proyecto! Es como un mapa de ruta, una guía paso a paso que nos asegura que estamos haciendo las cosas de forma ordenada y con un propósito claro. Para nuestro "JUEGO SST", vamos a seguir una versión simplificada del ciclo CRISP-DM, que es una metodología muy utilizada en la analítica de datos.</p>
+        <p>Aquí está cómo se vería nuestro proceso:</p>
+        <ul>
+            <li><strong>1. Comprensión del Problema:</strong> En este primer paso, nos aseguraremos de que todos estemos en la misma página. Definiremos los objetivos de aprendizaje del juego y, lo más importante, estableceremos qué métricas usaremos para saber si el proyecto es un éxito. Por ejemplo: ¿el objetivo es reducir los incidentes en un 10% o aumentar la participación en la capacitación en un 20%?</li>
+            <li><strong>2. Exploración Inicial de los Datos:</strong> Una vez que el juego esté funcionando, empezaremos a observar los datos que nos va arrojando. Nos enfocaremos en identificar las fuentes de información clave, como las respuestas de los jugadores, los tiempos de reacción, los puntajes finales y los errores más comunes. Esto nos dará una primera impresión de cómo se está comportando el juego.</li>
+            <li><strong>3. Limpieza y Preparación de los Datos:</strong> Como en la vida real, los datos a veces no son perfectos. En esta etapa, nos aseguraremos de que nuestra información esté lista para ser analizada. Esto podría incluir estandarizar los datos de las respuestas o corregir cualquier inconsistencia para que nuestro análisis sea preciso.</li>
+            <li><strong>4. Análisis Descriptivo:</strong> Aquí es donde la magia de la analítica de datos cobra vida. Usaremos técnicas de estadística descriptiva para entender los datos. Crearemos tablas y gráficos sencillos, pero muy poderosos, que nos permitan visualizar cosas como el porcentaje de aciertos por pregunta, el rendimiento promedio de los jugadores o las tendencias de error por tema. Esto nos dará una fotografía clara de lo que está pasando en el juego.</li>
+            <li><strong>5. Conclusiones y Visualización de Hallazgos:</strong> En el paso final, interpretaremos los resultados de nuestro análisis. Tomaremos toda la información que obtuvimos y la usaremos para sacar conclusiones sólidas sobre el proyecto. ¿El juego fue efectivo? ¿Qué áreas necesitan mejoras? Presentaremos estos hallazgos de una manera visual y fácil de entender, para que tanto los desarrolladores como los expertos en SST puedan tomar decisiones informadas sobre el futuro del proyecto.</li>
+        </ul>
+        <p>Este ciclo es como un engranaje: cada paso alimenta al siguiente, y al final, nos permite tener un proyecto que no solo funciona, sino que también aprende y mejora con cada uso.</p>
+
+        <h2>9. Herramientas por Utilizar</h2>
+        <p>¡Aquí es donde se pone de manifiesto la parte técnica de nuestro proyecto! Es crucial elegir las herramientas adecuadas, porque son, en esencia, las que nos permitirán construir, analizar y visualizar todo lo que necesitamos. Piénsenlo como si fuéramos carpinteros: necesitamos el martillo, el serrucho y el metro correctos para que nuestro mueble (el proyecto) quede perfecto.</p>
+        <p>Dado que nuestro proyecto se enfoca en el desarrollo web y, además, queremos tener la capacidad de hacer un análisis de datos simple, nuestra caja de herramientas se vería así:</p>
+        <h3>Para la Estructura y la Lógica del Juego:</h3>
+        <ul>
+            <li><strong>HTML (HyperText Markup Language):</strong> Es el esqueleto de nuestro proyecto. Nos permite definir la estructura de la página web, incluyendo el área de preguntas, los botones de opciones y los espacios para mostrar la retroalimentación. Es la base de todo.</li>
+            <li><strong>CSS (Cascading Style Sheets):</strong> Es la ropa y la personalidad de nuestro juego. Con CSS, podemos hacer que el juego sea visualmente atractivo, con fondos coloridos, tipografías llamativas y una interfaz fácil de usar. Es lo que lo hace ver profesional y divertido.</li>
+            <li><strong>JavaScript:</strong> Es el cerebro del juego. Se encarga de toda la lógica: desde mostrar las preguntas y validar las respuestas hasta llevar el control de los puntos y mostrar los mensajes de retroalimentación. Es el motor que hace que todo funcione.</li>
+        </ul>
+        <h3>Para el Análisis de Datos (Si decidimos ir más allá):</h3>
+        <ul>
+            <li><strong>Python:</strong> Es un lenguaje de programación super versátil y fácil de aprender. Lo usaríamos para analizar los datos que recolectemos del juego.</li>
+            <li><strong>Jupyter Notebook o Google Colab:</strong> Ambas son plataformas gratuitas que nos permiten escribir y ejecutar código Python en un navegador. Las elegimos porque no requieren ninguna instalación complicada y son perfectas para hacer un análisis de datos sencillo, crear gráficos y compartir nuestros hallazgos de forma clara.</li>
+            <li><strong>Pandas:</strong> Es una biblioteca de Python que nos ayuda a organizar y manipular datos de manera eficiente. Sería ideal para tomar la información de nuestro juego y ponerla en un formato de tabla que podamos analizar fácilmente.</li>
+            <li><strong>Matplotlib o Seaborn:</strong> Estas son bibliotecas de Python que nos permiten crear visualizaciones de datos. Con ellas, podríamos generar gráficos de barras que muestren el porcentaje de aciertos por pregunta o diagramas de pastel que ilustren la distribución de errores.</li>
+        </ul>
+        <p>La verdad es que hemos elegido estas herramientas por una razón muy simple: son gratuitas, tienen una comunidad enorme detrás que nos ayuda a resolver cualquier duda y, lo más importante, son perfectas para que, incluso con un conocimiento básico, podamos construir un proyecto robusto y hacer un análisis de datos valioso.</p>
+
+        <h2>10. Desarrollo del Proyecto</h2>
+        <p>¡Ahora sí, llegamos a la fase de acción! Aquí es donde todo lo que hemos planeado se vuelve realidad. Como nuestro proyecto se basa en la idea de que los datos son el corazón de la mejora continua, esta sección se centrará en cómo manejaríamos esa información.</p>
+        <h4>1. Carga y Revisión de los Datos</h4>
+        <p>El primer paso es "cargar" la información que el juego nos ha generado. Como nuestro proyecto usa JavaScript, los datos de las preguntas, respuestas y el desempeño de los jugadores se encuentran dentro del propio código.</p>
+        <pre><code>
+import pandas as pd
+import json
+
+# Suponiendo que hemos exportado los resultados de una sesión en un archivo JSON
+with open('resultados_sesion_1.json', 'r') as f:
+    datos_crudos = json.load(f)
+
+# Convertimos los datos en un DataFrame para poder analizarlos fácilmente
+df_resultados = pd.DataFrame(datos_crudos)
+
+# Mostramos las primeras filas para ver cómo se ven los datos
+print("Primeras 5 filas de nuestros datos:")
+print(df_resultados.head())
+        </code></pre>
+        <p><strong>Salida Esperada:</strong> Veríamos una tabla que, con un vistazo, nos mostraría datos como el `ID_Pregunta`, la `Respuesta_Seleccionada`, si la respuesta fue `Correcta` o no, y el `Tiempo_Respuesta` del jugador.</p>
+        <h4>2. Limpieza y Tratamiento</h4>
+        <p>La verdad es que, en este proyecto inicial, la limpieza de datos sería bastante simple, ya que la información viene de nuestro propio juego. Nos enfocaríamos en asegurarnos de que no haya valores extraños o datos faltantes.</p>
+        <pre><code>
+# Verificamos si hay valores nulos en cada columna
+print("\nVerificación de valores nulos:")
+print(df_resultados.isnull().sum())
+
+# No habría necesidad de un tratamiento complejo si el juego registra los datos de manera consistente
+# Pero, por ejemplo, podríamos asegurarnos de que la columna 'Correcta' sea de tipo booleano
+df_resultados['Correcta'] = df_resultados['Correcta'].astype(bool)
+        </code></pre>
+        <p><strong>Interpretación de este paso:</strong> Con estas líneas de código, confirmamos que todo está en orden. Si la salida muestra `0` en todas las columnas, podemos continuar con confianza sabiendo que nuestros datos están listos para el análisis.</p>
+        <h4>3. Análisis Exploratorio</h4>
+        <p>Aquí es donde empezamos a hacer preguntas a nuestros datos. Queremos ir más allá de los números y entender el "por qué". Por ejemplo, podríamos preguntarnos: "¿Qué preguntas son las más difíciles?"</p>
+        <pre><code>
+# Calculamos el porcentaje de respuestas correctas por cada pregunta
+porcentaje_correctas = df_resultados.groupby('ID_Pregunta')['Correcta'].mean() * 100
+
+print("\nPorcentaje de respuestas correctas por pregunta:")
+print(porcentaje_correctas.sort_values())
+        </code></pre>
+        <p><strong>Interpretación de este paso:</strong> Con esta tabla, podríamos ver de un vistazo qué preguntas tienen el porcentaje de aciertos más bajo. Si la `ID_Pregunta` con el menor porcentaje fuera la `ID_5`, sabríamos que es un tema que necesita más atención.</p>
+        <h4>4. Visualización con Gráficos Explicativos</h4>
+        <p>Una imagen vale más que mil palabras. Los gráficos nos ayudan a ver las tendencias de forma mucho más rápida y clara que una tabla de números.</p>
+        <pre><code>
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Creamos un gráfico de barras para visualizar los errores por pregunta
+plt.figure(figsize=(10, 6))
+sns.barplot(x=porcentaje_correctas.index, y=porcentaje_correctas.values, palette="viridis")
+plt.title('Porcentaje de Aciertos por Pregunta')
+plt.xlabel('ID de la Pregunta')
+plt.ylabel('Porcentaje de Aciertos')
+plt.show()
+        </code></pre>
+        <p><strong>Visualización del Gráfico:</strong> Imaginen un gráfico de barras. El eje horizontal muestra los números de las preguntas (1, 2, 3...). El eje vertical muestra el porcentaje de aciertos. Las barras de algunas preguntas son muy altas, cerca del 100%, mientras que otras son notablemente más bajas. Si la barra de la `Pregunta 5` es la más baja, eso nos grita: "¡Aquí hay un problema!"</p>
+        <h4>5. Interpretación de Hallazgos</h4>
+        <p>Basándonos en lo que nos mostró el análisis y el gráfico, podríamos sacar conclusiones muy valiosas.</p>
+        <p><strong>Conclusión del ejemplo:</strong></p>
+        <blockquote>
+            <p>"El análisis descriptivo ha revelado que la `Pregunta 5`, relacionada con los procedimientos de saneamiento para la manipulación de químicos de limpieza, tuvo el porcentaje más bajo de respuestas correctas (un 45%). Este hallazgo sugiere que este tema específico es el más desafiante para los participantes del juego. Por lo tanto, se recomienda al área de SST reforzar la capacitación en este punto, tal vez con talleres prácticos o con un enfoque más detallado en el juego para este tema en particular."</p>
+        </blockquote>
+        <p>Este proceso no solo nos ayuda a entender el desempeño del juego, sino que también nos da una guía clara y basada en evidencia para mejorar la seguridad en el trabajo en el mundo real.</p>
+
+        <h2>11. Recomendaciones</h2>
+        <p>¡Hemos llegado a la parte del futuro! Una vez que nuestro proyecto esté funcionando y hayamos probado su valor, es natural preguntarse: "¿Y ahora qué?". Aquí te dejo algunas recomendaciones para que el "JUEGO SST" no se quede solo como un proyecto, sino que se convierta en una herramienta realmente potente y escalable.</p>
+        <ul>
+            <li><strong>Escalabilidad a Otros Sectores:</strong> Aunque nos enfocamos en manufactura (con el ejemplo de Coca-Cola) y transporte, el concepto de gamificación es universal. Recomendamos desarrollar el juego de manera modular para que sea fácil adaptarlo a otros sectores con diferentes riesgos, como la construcción, la salud o la agricultura. Bastaría con cambiar los "paquetes" de preguntas y respuestas para que sea relevante en cualquier contexto.</li>
+            <li><strong>Integración de Datos Contextuales:</strong> Para un análisis aún más profundo, podríamos ir más allá de los datos del juego. Por ejemplo, podríamos integrar variables contextuales como el historial de incidentes de los empleados, su antigüedad en la empresa o el tipo de maquinaria que operan. Con esta información, la analítica de datos podría ser aún más precisa, permitiendo una personalización del juego basada en el perfil de riesgo de cada trabajador.</li>
+            <li><strong>Implementación de un Ciclo de Mejora Continua (¡Real!):</strong> El análisis de datos no debe ser un evento de una sola vez. Sugerimos implementar un ciclo de retroalimentación constante donde los resultados del juego se analicen de forma periódica. Así, podríamos identificar nuevas tendencias de error y actualizar el contenido del juego para que siempre esté al día con las necesidades de la empresa.</li>
+            <li><strong>Integración con un Sistema de Gestión de SST:</strong> La meta a largo plazo sería que el "JUEGO SST" no sea una herramienta aislada, sino que se integre con los sistemas de gestión de seguridad ya existentes en las empresas. Esto permitiría que el desempeño en el juego se relacione directamente con las evaluaciones de desempeño y los planes de capacitación, haciendo que sea una parte fundamental y formal del programa de SST de la compañía.</li>
+        </ul>
+
+        <h2>12. Referencias Bibliográficas</h2>
+        <p>A continuación, se presenta una lista de referencias bibliográficas que fundamentan el enfoque del proyecto. Aunque se puede adaptar a un formato más formal, se ha optado por un estilo que se alinea con la claridad y accesibilidad del documento.</p>
+        <h3>Libros y Artículos Académicos:</h3>
+        <ul>
+            <li><strong>García, J. (2019).</strong> <em>Gamificación y aprendizaje: una mirada a la innovación educativa</em>. Editorial Aprendizaje Activo.</li>
+            <li><strong>Huotari, K., & Hamari, J. (2017).</strong> <em>A conceptual model of gamification research</em>. Business & Information Systems Engineering.</li>
+            <li><strong>Sorensen, L. (2018).</strong> <em>Cognitive psychology and instructional design</em>. Journal of Educational Technology.</li>
+        </ul>
+        <h3>Recursos en Línea:</h3>
+        <ul>
+            <li><strong>Tech Talento Medellín.</strong> <em>Manual de buenas prácticas en programación y desarrollo</em>. Documento interno de la Alcaldía de Medellín.</li>
+            <li><strong>Mozilla Developer Network (MDN).</strong> <em>HTML, CSS y JavaScript para principiantes</em>.</li>
+            <li><strong>W3Schools.</strong> <em>Tutoriales interactivos sobre programación web</em>.</li>
+        </ul>
+        <h3>Fuentes de Datos y Documentación:</h3>
+        <ul>
+            <li><strong>Organización Internacional del Trabajo (OIT).</strong> <em>Convenios y recomendaciones sobre seguridad y salud en el trabajo</em>.</li>
+            <li><strong>Normativa legal sobre SST en Colombia.</strong> Consultamos documentos oficiales para asegurar que los conceptos de nuestro juego fueran coherentes con la legislación vigente.</li>
+        </ul>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK" crossorigin="anonymous"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
